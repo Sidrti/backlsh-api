@@ -438,8 +438,16 @@ class UserActivityController extends Controller
         }
         public function getTotalTimeWorked(Request $request)
         {
-            $date = $request->date;
+            $date = $request->validate(['date' => ['required', 'date_format:Y-m-d']])['date'];
+            $user = $request->user();
             $result = DB::table('user_activities as ua')
+                ->whereIn('ua.user_id', function ($query) use ($user) {
+                    $query->select('id')->from('users')->where('id', $user->id);
+                    if ($user->isAdminOrSubAdmin()) {
+                        $adminId = $user->getAdminId();
+                        $query->orWhere('id', $adminId)->orWhere('parent_user_id', $adminId);
+                    }
+                })
                 ->select('ua.user_id', DB::raw('DATE(ua.start_datetime) AS work_date'))
                 ->selectRaw('COALESCE(SUM(TIMESTAMPDIFF(SECOND, ua.start_datetime, ua.end_datetime)), 0) AS total_time_worked')
                 ->whereDate('ua.start_datetime', $date)

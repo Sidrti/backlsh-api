@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'lemonsqueezy' => [
+        'webhook_secret' => env('LEMONSQUEEZY_WEBHOOK_SECRET'),
+    ],
 
     /*
     |--------------------------------------------------------------------------

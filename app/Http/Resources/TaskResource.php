@@ -20,7 +20,7 @@ class TaskResource extends JsonResource
                 if ($activity->start_datetime && $activity->end_datetime) {
                     $startTime = Carbon::parse($activity->start_datetime);
                     $endTime = Carbon::parse($activity->end_datetime);
-                    return $carry + $endTime->diffInSeconds($startTime);
+                    return $carry + (int) $endTime->diffInSeconds($startTime, true);
                 }
                 return $carry;
             }, 0);

@@ -582,7 +582,7 @@ class RecognitionTriggerService
      */
     public function checkFirstMonthConsistency(User $user): ?array
     {
-        $daysSinceJoined = Carbon::parse($user->created_at)->diffInDays(Carbon::now());
+        $daysSinceJoined = (int) Carbon::parse($user->created_at)->diffInDays(Carbon::now(), true);
         if ($daysSinceJoined >= 30 && $daysSinceJoined <= 65) {
             $totalMonthSec = UserProductivitySummary::where('user_id', $user->id)
                 ->where('date', '>=', Carbon::now()->subDays(30)->toDateString())
@@ -614,7 +614,7 @@ class RecognitionTriggerService
     public function checkWorkAnniversaryAndMilestone(User $user): ?array
     {
         $createdAt = Carbon::parse($user->created_at);
-        $years = $createdAt->diffInYears(Carbon::now());
+        $years = (int) $createdAt->diffInYears(Carbon::now(), true);
 
         if ($years >= 1 && $createdAt->format('m-d') === Carbon::now()->format('m-d')) {
             $totalSecondsAllTime = UserProductivitySummary::where('user_id', $user->id)->sum('total_seconds');

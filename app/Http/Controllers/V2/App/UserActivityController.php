@@ -55,7 +55,7 @@ class UserActivityController extends Controller
 
                     if ($activity['process'] != '-1' && $activity['process'] != 'lockapp' && $activity['process'] != 'idleapp') {
                         if ($start && $end) {
-                            $durationInSeconds = $start->diffInSeconds($end);
+                            $durationInSeconds = (int) $start->diffInSeconds($end, true);
                         } else {
                             $durationInSeconds = 0;
                         }
@@ -111,7 +111,7 @@ class UserActivityController extends Controller
 
                                 if ($subProcess['url'] != '-1' && $subProcess['url'] != 'lockapp' && $subProcess['url'] != 'idleapp') {
                                     if ($start && $end) {
-                                        $durationInSeconds = $start->diffInSeconds($end);
+                                        $durationInSeconds = (int) $start->diffInSeconds($end, true);
                                     } else {
                                         $durationInSeconds = 0;
                                     }

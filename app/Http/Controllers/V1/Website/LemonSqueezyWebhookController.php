@@ -15,10 +15,9 @@ class LemonSqueezyWebhookController extends Controller
      */
     public function handle(Request $request)
     {
-        // Verify the webhook signature (recommended for security)
-     //   if (!$this->verifySignature($request)) {
-        //    return response()->json(['error' => 'Invalid signature'], 403);
-      //  }
+        if (!$this->verifySignature($request)) {
+            return response()->json(['error' => 'Invalid signature'], 403);
+        }
 
         $payload = $request->all();
         $eventType = $payload['meta']['event_name'] ?? null;
@@ -236,10 +235,10 @@ class LemonSqueezyWebhookController extends Controller
     protected function verifySignature(Request $request)
     {
         $signature = $request->header('X-Signature');
-        $secret = config('services.lemonsqueezy.webhook_secret'); // Add this to your config
+        $secret = config('services.lemonsqueezy.webhook_secret');
 
         if (!$signature || !$secret) {
-            return false; // You might want to return true during development
+            return false;
         }
 
         $payload = $request->getContent();

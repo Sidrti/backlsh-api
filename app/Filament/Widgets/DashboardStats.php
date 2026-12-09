@@ -3,7 +3,7 @@
 namespace App\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
-use Filament\Widgets\StatsOverviewWidget\Card;
+use Filament\Widgets\StatsOverviewWidget\Stat;
 use App\Models\User;
 use App\Models\Subscription;
 use App\Models\UserActivity;
@@ -30,7 +30,7 @@ class DashboardStats extends BaseWidget
         $this->endDate = $filter['endDate'];
     }
 
-    protected function getCards(): array
+    protected function getStats(): array
     {
         $start = Carbon::parse($this->startDate)->startOfDay();
         $end = Carbon::parse($this->endDate)->endOfDay();
@@ -71,19 +71,19 @@ class DashboardStats extends BaseWidget
         $totalActive = $activeAdmins + $activeMembers;
 
         return [
-            Card::make('Users Registered', number_format($usersCount))
+            Stat::make('Users Registered', number_format($usersCount))
                 ->description('Total new users registered')
-                ->descriptionIcon('heroicon-o-user-add')
+                ->descriptionIcon('heroicon-o-user-plus')
                 ->color('success'),
-            Card::make('Subscriptions Bought', number_format($subscriptionsCount))
+            Stat::make('Subscriptions Bought', number_format($subscriptionsCount))
                 ->description('Total active subscriptions bought')
                 ->descriptionIcon('heroicon-o-credit-card')
                 ->color('primary'),
-            Card::make('Revenue Earned', '$' . number_format($revenue, 2))
+            Stat::make('Revenue Earned', '$' . number_format($revenue, 2))
                 ->description('Total subscription revenue')
                 ->descriptionIcon('heroicon-o-currency-dollar')
                 ->color('success'),
-            Card::make('Currently Active (Last 7 Days)', number_format($totalActive))
+            Stat::make('Currently Active (Last 7 Days)', number_format($totalActive))
                 ->description("{$activeAdmins} admins | {$activeMembers} members")
                 ->descriptionIcon('heroicon-o-users')
                 ->color('success'),

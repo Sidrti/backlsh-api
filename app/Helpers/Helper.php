@@ -350,7 +350,7 @@ class Helper
             // Calculate the total working hours for the day
             $totalHours = 0;
             foreach ($userActivities as $activity) {
-                $hours = Carbon::parse($activity->end_datetime)->diffInSeconds(Carbon::parse($activity->start_datetime)) / 3600;
+                $hours = (int) Carbon::parse($activity->end_datetime)->diffInSeconds(Carbon::parse($activity->start_datetime), true) / 3600;
                 $totalHours += $hours;
             }
 
@@ -540,7 +540,7 @@ class Helper
         if ($user->onTrial()) {
             $currentDate = Carbon::now();
 
-            $remainingTrialDays = $currentDate->diffInDays($user->trial_ends_at);
+            $remainingTrialDays = (int) $currentDate->diffInDays($user->trial_ends_at, true);
         }
         return [
             'trial' => $user->onTrial(),

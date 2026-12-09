@@ -74,7 +74,7 @@ class Project extends Model
 
         $now = now()->startOfDay();
         $endDate = $this->end_date->startOfDay();
-        $daysUntilDeadline = $now->diffInDays($endDate, false);
+        $daysUntilDeadline = (int) $now->diffInDays($endDate, false);
 
         if ($daysUntilDeadline < 0) {
             return 'CROSSED';

@@ -7,9 +7,9 @@ use App\Filament\Resources\ProcessResource\RelationManagers;
 use App\Models\Process;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
-use Filament\Resources\Form;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -20,7 +20,7 @@ class ProcessResource extends Resource
 {
     protected static ?string $model = Process::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-collection';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {

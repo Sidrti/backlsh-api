@@ -42,7 +42,7 @@ class AppDownloadsVsInstallsChart extends ChartWidget
         $downloadsData = [];
         $installsData = [];
 
-        $diffInDays = $start->diffInDays($end);
+        $diffInDays = (int) $start->diffInDays($end, true);
 
         // Fetch all downloads within the period
         $downloads = Download::whereBetween('created_date_time', [$start, $end])->get();

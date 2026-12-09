@@ -32,7 +32,7 @@ class DashboardFilter extends Widget implements Forms\Contracts\HasForms
     protected function getFormSchema(): array
     {
         return [
-            Forms\Components\Card::make()
+            Forms\Components\Section::make()
                 ->schema([
                     Forms\Components\Grid::make(2)
                         ->schema([
@@ -59,7 +59,7 @@ class DashboardFilter extends Widget implements Forms\Contracts\HasForms
 
     protected function emitFilterUpdated()
     {
-        $this->emit('dashboardFilterUpdated', [
+        $this->dispatch('dashboardFilterUpdated', filter: [
             'startDate' => $this->startDate,
             'endDate' => $this->endDate,
         ]);

@@ -52,7 +52,7 @@ Route::prefix('v1')->group(function () {
     Route::group(['prefix' => 'app'], function () {
         Route::post('/auth/login', [AuthController::class, 'login']);
         Route::post('/auth/google', [AuthController::class, 'verifyGoogleDesktopResponse']);
-        Route::get('/fetch-total-time', [UserActivityController::class, 'getTotalTimeWorked']);
+        Route::get('/fetch-total-time', [UserActivityController::class, 'getTotalTimeWorked'])->middleware('auth:sanctum');
     });
 
     Route::group(['middleware' => ['auth:sanctum']], function () {

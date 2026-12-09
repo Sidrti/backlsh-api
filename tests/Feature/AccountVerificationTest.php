@@ -20,9 +20,6 @@ class AccountVerificationTest extends TestCase
             'database.connections.verification_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => ''],
             'cache.default' => 'array', 'telescope.enabled' => false]);
         \Laravel\Telescope\Telescope::stopRecording();
-        \Illuminate\Support\Facades\RateLimiter::swap(new \Illuminate\Cache\RateLimiter(
-            new \Illuminate\Cache\Repository(new \Illuminate\Cache\ArrayStore())
-        ));
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             foreach (['name', 'email', 'password', 'verification_token', 'role', 'profile_picture', 'mobile', 'country_code'] as $field) {

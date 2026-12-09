@@ -81,7 +81,7 @@ class RealtimeController extends Controller
         $users->transform(function ($user) use ($now) {
             $lastActivity = $user->userActivities->first();
 
-            if ($lastActivity && $lastActivity->created_at->diffInMinutes($now) < 10) {
+            if ($lastActivity && (int) $lastActivity->created_at->diffInMinutes($now, true) < 10) {
                 $user->status = 'ONLINE';
             } else {
                 $user->status = 'OFFLINE';

@@ -84,7 +84,7 @@ class Task extends Model
 
         $now = now()->startOfDay();
         $dueDate = $this->due_date->startOfDay();
-        $daysUntilDeadline = $now->diffInDays($dueDate, false);
+        $daysUntilDeadline = (int) $now->diffInDays($dueDate, false);
 
         if ($daysUntilDeadline < 0) {
             return 'CROSSED';
