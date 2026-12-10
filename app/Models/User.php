@@ -6,6 +6,8 @@ namespace App\Models;
 
 use App\Models\AttendanceSchedule;
 use Carbon\Carbon;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -13,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Cashier\Billable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     use HasApiTokens, HasFactory, Notifiable, Billable;
 
@@ -62,6 +64,16 @@ class User extends Authenticatable
         'trial_ends_at' => 'datetime:Y-m-d',
         'settings' => 'array',
     ];
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $panel->getId() === 'admin'
+            && (app()->isLocal() || in_array(
+                (string) $this->getKey(),
+                config('filament.admin_user_ids', []),
+                true,
+            ));
+    }
 
     public function attendanceSchedules()
     {
