@@ -17,7 +17,7 @@ class ListUsers extends ListRecords
             Actions\CreateAction::make(),
             Actions\Action::make('sync_brevo')
                 ->label('Sync with Brevo')
-                ->icon('heroicon-o-refresh')
+                ->icon('heroicon-o-arrow-path')
                 ->color('success')
                 ->action(function () {
                     $result = Helper::syncUsersToBrevo();
