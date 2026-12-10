@@ -242,7 +242,7 @@ class UserActivityController extends Controller
                             'process_id' => $webProcess->id,
                             'project_id' => $subProjectId,
                             'task_id' => $subTaskId,
-                            'title' => $sub['title'] ?? '',
+                            'title' => mb_substr($sub['title'] ?? '', 0, 400, 'UTF-8'),
                             'website_url' => $sub['url'],
                             'productivity_status' => strtoupper($sub['productivityStatus']),
                             'start_datetime' => $sub['startDateTime'],
