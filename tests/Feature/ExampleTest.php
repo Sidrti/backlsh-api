@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Filament\Panel;
 // use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,6 +24,18 @@ class ExampleTest extends TestCase
     public function test_the_admin_panel_login_renders(): void
     {
         $this->get('/admin/login')->assertOk();
+    }
+
+    public function test_admin_panel_access_requires_an_explicitly_allowed_user(): void
+    {
+        config(['filament.admin_user_ids' => ['7']]);
+
+        $operator = (new User)->forceFill(['id' => 7]);
+        $customerAdmin = (new User)->forceFill(['id' => 8, 'role' => 'ADMIN']);
+
+        $this->assertTrue($operator->canAccessPanel(Panel::make()->id('admin')));
+        $this->assertFalse($operator->canAccessPanel(Panel::make()->id('other')));
+        $this->actingAs($customerAdmin)->get('/admin')->assertForbidden();
     }
 
     public function test_work_duration_requires_authentication(): void
